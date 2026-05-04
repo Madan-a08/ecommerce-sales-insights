@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — E-Commerce Sales Insights{% endblock %}
+{% set active = "dashboard" %}
+
+{% block content %}
+<section class="hero">
+  <h1>Operational overview</h1>
+  <p class="lead">Live KPIs and trends from the simulated transaction dataset. Data is served by the Flask API and rendered with Chart.js.</p>
+  <p class="muted small" id="meta-line"></p>
+</section>
+
+<section class="kpi-grid" id="kpi-grid" aria-live="polite">
+  <article class="kpi-card"><h2>Total sales</h2><p class="kpi-value" data-kpi="total_sales">—</p></article>
+  <article class="kpi-card"><h2>Orders</h2><p class="kpi-value" data-kpi="total_orders">—</p></article>
+  <article class="kpi-card"><h2>Avg order value</h2><p class="kpi-value" data-kpi="average_order_value">—</p></article>
+  <article class="kpi-card"><h2>Customers</h2><p class="kpi-value" data-kpi="unique_customers">—</p></article>
+</section>
+
+<section class="charts">
+  <div class="chart-card">
+    <h3>Sales by month</h3>
+    <canvas id="chart-month" height="120" aria-label="Sales by month chart"></canvas>
+  </div>
+  <div class="chart-card">
+    <h3>Sales by category</h3>
+    <canvas id="chart-category" height="120" aria-label="Sales by category chart"></canvas>
+  </div>
+  <div class="chart-card chart-wide">
+    <h3>Top products by revenue</h3>
+    <canvas id="chart-products" height="140" aria-label="Top products chart"></canvas>
+  </div>
+  <div class="chart-card chart-wide">
+    <h3>Daily orders & revenue</h3>
+    <canvas id="chart-daily" height="140" aria-label="Daily orders chart"></canvas>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}" defer></script>
+{% endblock %}

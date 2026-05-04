@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}E-Commerce Sales Insights{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+  {% block head_extra %}{% endblock %}
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="{{ url_for('main.dashboard') }}">E-Commerce Sales Insights</a>
+      <nav class="nav">
+        <a href="{{ url_for('main.dashboard') }}" class="{% if active == 'dashboard' %}active{% endif %}">Dashboard</a>
+        <a href="{{ url_for('main.reports_page') }}" class="{% if active == 'reports' %}active{% endif %}">Reports</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap main-content">
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="site-footer">
+    <div class="wrap muted small">Simulated data for learning — run locally for demos and coursework.</div>
+  </footer>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

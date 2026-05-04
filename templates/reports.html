@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Reports — E-Commerce Sales Insights{% endblock %}
+{% set active = "reports" %}
+
+{% block content %}
+<section class="hero">
+  <h1>Export reports</h1>
+  <p class="lead">Pick a date range aligned to your dataset, then download a PDF summary or CSV of order-level totals for that window.</p>
+  <p class="muted small" id="report-meta"></p>
+</section>
+
+<section class="panel">
+  <form id="report-form" class="report-form">
+    <div class="field">
+      <label for="start_date">Start date</label>
+      <input type="date" id="start_date" name="start_date" required />
+    </div>
+    <div class="field">
+      <label for="end_date">End date</label>
+      <input type="date" id="end_date" name="end_date" required />
+    </div>
+    <div class="field">
+      <label for="format">Format</label>
+      <select id="format" name="format">
+        <option value="pdf">PDF summary</option>
+        <option value="csv">CSV (order totals)</option>
+      </select>
+    </div>
+    <div class="field actions">
+      <button type="submit" class="btn primary" id="btn-generate">Generate & download</button>
+    </div>
+  </form>
+  <p class="muted small" id="report-status" role="status"></p>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/reports.js') }}" defer></script>
+{% endblock %}
